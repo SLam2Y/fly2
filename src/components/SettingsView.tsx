@@ -126,6 +126,7 @@ export function SettingsView({ onOpenAirports }: { onOpenAirports: () => void })
                 segments={[
                   { value: "en", label: "English" },
                   { value: "ru", label: "Русский" },
+                  { value: "ro", label: "Română" },
                 ]}
               />
             </div>

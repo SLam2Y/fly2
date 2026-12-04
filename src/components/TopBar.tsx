@@ -1,6 +1,7 @@
 import { Moon, Sun } from "lucide-react";
 import { useLocale } from "../contexts/LocaleContext";
 import { useTheme } from "../contexts/ThemeContext";
+import { type LocaleCode, locales } from "../core/i18n/translations";
 
 export function TopBar() {
   const { t, locale, setLocale } = useLocale();
@@ -17,7 +18,10 @@ export function TopBar() {
         </div>
         <div className="flex items-center gap-1.5">
           <button
-            onClick={() => setLocale(locale === "en" ? "ru" : "en")}
+            onClick={() => {
+              const codes = Object.keys(locales) as LocaleCode[];
+              setLocale(codes[(codes.indexOf(locale) + 1) % codes.length]);
+            }}
             className="rounded-xl border border-border bg-card/60 px-2.5 py-1.5 text-xs font-semibold text-muted transition-colors hover:text-accent"
           >
             {locale.toUpperCase()}
